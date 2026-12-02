@@ -15,8 +15,35 @@ int main(){
     scanf("%lld%lld%lld%lld",&n,&r,&m,&d);
     for(int i=1;i<=n;i++)scanf("%d",&days[i]);
     qsort(days,n+1,sizeof(int),cmp);
+    ll ed = r-m-1;
+    ll st = 0;
+    ll l = (st+ed)/2;
+    while(ed-st>1){
+        ll sum=0;
+        for(int i=1;i<=n;i++){
+            if(days[i]<=l||days[i]>=r)continue;
+            sum += days[i]-l;
+        }
+        if(sum >= d)st = l;
+        else ed = l;
+        l = (ed+st)/2;
+    }
+    ll sum=0;
     for(int i=1;i<=n;i++){
-
+        if(days[i]<=ed||days[i]>=r)continue;
+        sum += days[i]-ed;
+    }
+    if(sum >= d)l = ed;
+    if(l == 0){
+        sum = 0;
+        for(int i=1;i<=n;i++){
+            if(days[i]>=r)continue;
+            sum += days[i]-ed;
+        }
+        if(sum < d)printf("-1");
+        else printf("0");
+    }else{
+        printf("%lld",l);
     }
     return 0;
 }
