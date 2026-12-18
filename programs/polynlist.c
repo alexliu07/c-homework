@@ -91,6 +91,8 @@ int main() {
     free(a);
     free(b);
     free(r1);
+    free(r2);
+    free(r3);
     free(name);
     return 0;
 }
